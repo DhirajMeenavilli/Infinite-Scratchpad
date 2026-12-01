@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infinite Scratchpad — Dhiraj Meenavilli</title>
+  <style>
+    :root {
+      --bg-page: #fdfbf7;         /* Warm off-white / ivory */
+      --bg-card: #ffffff;         /* Crisp white for entries */
+      --bg-support: #f5efe6;      /* Soft hazel tint */
+      --hazel-dark: #4e3b2c;      /* Deep roasted hazel-brown */
+      --hazel-mid: #7c5e42;       /* Warm medium hazel */
+      --hazel-light: #b89f84;     /* Muted hazel border/accent */
+      --text-main: #2b2118;       /* Dark espresso-brown text */
+      --text-muted: #6b5a4c;      /* Subtle warm gray-brown */
+      --border-subtle: #e6dcd0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: "Georgia", "Times New Roman", serif;
+      line-height: 1.65;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* Header & Metrics */
+    header {
+      border-bottom: 2px solid var(--hazel-mid);
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: normal;
+      color: var(--hazel-dark);
+      letter-spacing: -0.01em;
+    }
+
+    header .subtitle {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .site-metrics {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.85rem;
+      background: var(--bg-support);
+      color: var(--hazel-dark);
+      border: 1px solid var(--border-subtle);
+      padding: 0.35rem 0.75rem;
+      border-radius: 4px;
+    }
+
+    /* Support & Opening Message Box */
+    .support-banner {
+      background-color: var(--bg-support);
+      border-left: 4px solid var(--hazel-mid);
+      border-top: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2.25rem;
+      border-radius: 0 6px 6px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .support-text {
+      flex: 1 1 420px;
+      font-size: 1.02rem;
+      color: var(--text-main);
+    }
+
+    .support-text .interac-email {
+      font-family: "Consolas", "Monaco", monospace;
+      background: #ffffff;
+      border: 1px solid var(--border-subtle);
+      padding: 0.1rem 0.4rem;
+      border-radius: 3px;
+      color: var(--hazel-dark);
+      font-size: 0.95rem;
+    }
+
+    .paypal-box {
+      flex: 0 0 auto;
+      text-align: center;
+      background: #ffffff;
+      padding: 0.5rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+    }
+
+    .paypal-box img {
+      display: block;
+      width: 115px;
+      height: auto;
+      border-radius: 4px;
+    }
+
+    .paypal-box span {
+      display: block;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 0.3rem;
+    }
+
+    /* PhilPapers-style Archive List */
+    .archive-header {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--hazel-mid);
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+
+    .paper-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .paper-entry {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--hazel-light);
+      padding: 1.15rem 1.4rem;
+      border-radius: 4px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .paper-entry:hover {
+      border-left-color: var(--hazel-dark);
+      box-shadow: 0 3px 10px rgba(78, 59, 44, 0.06);
+    }
+
+    .paper-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .paper-title {
+      font-size: 1.18rem;
+      font-weight: bold;
+      color: var(--hazel-dark);
+      text-decoration: none;
+      line-height: 1.35;
+    }
+
+    .paper-title:hover {
+      color: var(--hazel-mid);
+      text-decoration: underline;
+    }
+
+    .paper-meta {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 0.65rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .badge {
+      background: var(--bg-support);
+      color: var(--hazel-dark);
+      border: 1px solid var(--border-subtle);
+      padding: 0.1rem 0.5rem;
+      border-radius: 3px;
+      font-weight: 500;
+    }
+
+    .paper-abstract {
+      font-size: 0.96rem;
+      color: #3b2f25;
+      line-height: 1.6;
+    }
+
+    .paper-abstract.placeholder {
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    .loading-state {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    footer {
+      margin-top: 3rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-subtle);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Infinite Scratchpad</h1>
+        <div class="subtitle">Dhiraj Meenavilli — Working Papers &amp; Essays</div>
+      </div>
+      <div class="site-metrics">
+        Total Archive Visits: <strong id="total-visits">—</strong>
+      </div>
+    </header>
+
+    <section class="support-banner">
+      <div class="support-text">
+        If you'd like to support me, below are my PayPal, and Interac details (PayPal QR attached, and Interac e-Transfer is <span class="interac-email">meenavillid@gmail.com</span>). I hope that you enjoy the following articles in this here archive.
+      </div>
+      <div class="paypal-box">
+        <img src="paypal-qr.jpg" alt="PayPal QR Code for Dhiraj Meenavilli" />
+        <span>Scan for PayPal</span>
+      </div>
+    </section>
+
+    <div class="archive-header">Archived Manuscripts (<span id="paper-count">0</span>)</div>
+    <ul id="paper-list" class="paper-list">
+      <li class="loading-state">Loading manuscripts from repository...</li>
+    </ul>
+
+    <footer>
+      Dhiraj Meenavilli &middot; Hosted via GitHub Pages
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CONFIGURATION & ABSTRACTS
+    // Add or edit abstracts here. The key MUST match the exact PDF filename
+    // in your GitHub repository. Any newly uploaded PDF not listed here will
+    // still automatically appear on the site with its filename as the title!
+    // =========================================================================
+    const GITHUB_USER = "DhirajMeenavilli";
+    const GITHUB_REPO = "Infinite-Scratchpad";
+    const COUNTER_NAMESPACE = "dhiraj-infinite-scratchpad-v1";
+
+    const PAPER_METADATA = {
+      "Bramham Okate.pdf": {
+        title: "Bramham Okate",
+        abstract: "Add your abstract for Bramham Okate here."
+      },
+      "Emergent Time and Topological Matter.pdf": {
+        title: "Emergent Time and Topological Matter",
+        abstract: "Add your abstract for Emergent Time and Topological Matter here."
+      },
+      "On Credentialing, Language, and Open Discovery.pdf": {
+        title: "On Credentialing, Language, and Open Discovery",
+        abstract: "Add your abstract here (ensure the key matches the exact full filename in GitHub)."
+      },
+      "Pursharama And His Axe.pdf": {
+        title: "Pursharama And His Axe",
+        abstract: "Add your abstract for Pursharama And His Axe here."
+      },
+      "Ravana in Modern Academia.pdf": {
+        title: "Ravana in Modern Academia",
+        abstract: "Add your abstract for Ravana in Modern Academia here."
+      },
+      "Reinventing the Wheel_ Sometimes Ya Gotta Do It.pdf": {
+        title: "Reinventing the Wheel: Sometimes Ya Gotta Do It",
+        abstract: "Add your abstract here (ensure the key matches the exact full filename in GitHub)."
+      },
+      "Signal, Channel, and Self-Reference_ A Scale-Invariant Framework.pdf": {
+        title: "Signal, Channel, and Self-Reference",
+        abstract: "Add your abstract here (ensure the key matches the exact full filename in GitHub)."
+      },
+      "The Catalyst_ A Superhero Archetype Concept.pdf": {
+        title: "The Catalyst: A Superhero Archetype Concept",
+        abstract: "Add your abstract here (ensure the key matches the exact full filename in GitHub)."
+      },
+      "The Death of Disenchantment and The Rebirth of Meaning.pdf": {
+        title: "The Death of Disenchantment and The Rebirth of Meaning",
+        abstract: "Add your abstract here (ensure the key matches the exact full filename in GitHub)."
+      },
+      "The Dual-Track Ontology of Action and the Genealogy of Agency.pdf": {
+        title: "The Dual-Track Ontology of Action and the Genealogy of Agency",
+        abstract: "Add your abstract here (ensure the key matches the exact full filename in GitHub)."
+      },
+      "The Economics of Enlightenment and Human-Scale Systems.pdf": {
+        title: "The Economics of Enlightenment and Human-Scale Systems",
+        abstract: "Add your abstract here (ensure the key matches the exact full filename in GitHub)."
+      },
+      "The Fractal Universe Hypothesis.pdf": {
+        title: "The Fractal Universe Hypothesis",
+        abstract: "Add your abstract for The Fractal Universe Hypothesis here."
+      }
+    };
+
+    // =========================================================================
+    // 2. PUBLIC COUNTER HELPERS (CounterAPI)
+    // =========================================================================
+    function slugify(str) {
+      return str.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+    }
+
+    async function incrementPageVisits() {
+      const el = document.getElementById("total-visits");
+      try {
+        const res = await fetch(`https://api.counterapi.dev/v1/${COUNTER_NAMESPACE}/site-total-visits/up`);
+        const data = await res.json();
+        el.textContent = (data.count ?? 1).toLocaleString();
+      } catch (err) {
+        el.textContent = "Unavailable";
+      }
+    }
+
+    async function fetchPaperViews(filename, badgeEl) {
+      const key = `pdf-${slugify(filename)}`;
+      try {
+        // GET current count without incrementing
+        const res = await fetch(`https://api.counterapi.dev/v1/${COUNTER_NAMESPACE}/${key}`);
+        if (res.ok) {
+          const data = await res.json();
+          badgeEl.textContent = `${(data.count ?? 0).toLocaleString()} views`;
+        } else {
+          badgeEl.textContent = `0 views`;
+        }
+      } catch (err) {
+        badgeEl.textContent = `0 views`;
+      }
+    }
+
+    function registerPaperView(filename, badgeEl) {
+      const key = `pdf-${slugify(filename)}`;
+      const url = `https://api.counterapi.dev/v1/${COUNTER_NAMESPACE}/${key}/up`;
+
+      // Fire increment request reliably even as a new tab opens
+      fetch(url, { keepalive: true })
+        .then(res => res.json())
+        .then(data => {
+          if (data && typeof data.count === "number") {
+            badgeEl.textContent = `${data.count.toLocaleString()} views`;
+          }
+        })
+        .catch(() => {});
+    }
+
+    // =========================================================================
+    // 3. LOAD PDFs AUTOMATICALLY FROM GITHUB REPO
+    // =========================================================================
+    async function loadArchive() {
+      const listEl = document.getElementById("paper-list");
+      const countEl = document.getElementById("paper-count");
+
+      try {
+        const response = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/`);
+        const files = await response.json();
+
+        const pdfFiles = files
+          .filter(file => file.type === "file" && file.name.toLowerCase().endsWith(".pdf"))
+          .sort((a, b) => a.name.localeCompare(b.name));
+
+        countEl.textContent = pdfFiles.length;
+        listEl.innerHTML = "";
+
+        if (pdfFiles.length === 0) {
+          listEl.innerHTML = `<li class="loading-state">No PDF manuscripts found in repository.</li>`;
+          return;
+        }
+
+        pdfFiles.forEach(file => {
+          const meta = PAPER_METADATA[file.name] || {};
+          // Clean fallback title if not yet added to PAPER_METADATA
+          const displayTitle = meta.title || file.name.replace(/\.pdf$/i, "").replace(/_/g, ": ");
+          const abstractText = meta.abstract || "Abstract forthcoming.";
+          const isPlaceholder = !meta.abstract || meta.abstract.startsWith("Add your abstract");
+
+          const li = document.createElement("li");
+          li.className = "paper-entry";
+
+          const titleRow = document.createElement("div");
+          titleRow.className = "paper-title-row";
+
+          const link = document.createElement("a");
+          link.className = "paper-title";
+          // Encode filename safely for spaces and special characters
+          link.href = encodeURI(file.name);
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = displayTitle;
+
+          titleRow.appendChild(link);
+
+          const metaRow = document.createElement("div");
+          metaRow.className = "paper-meta";
+          metaRow.innerHTML = `<span>Dhiraj Meenavilli</span> &middot; <span>PDF Manuscript</span>`;
+
+          const viewBadge = document.createElement("span");
+          viewBadge.className = "badge";
+          viewBadge.textContent = "… views";
+          metaRow.appendChild(viewBadge);
+
+          // Increment view count on click (both left-click and middle-click)
+          link.addEventListener("click", () => registerPaperView(file.name, viewBadge));
+          link.addEventListener("auxclick", (e) => {
+            if (e.button === 1) registerPaperView(file.name, viewBadge);
+          });
+
+          const abstractP = document.createElement("p");
+          abstractP.className = `paper-abstract ${isPlaceholder ? "placeholder" : ""}`;
+          abstractP.textContent = abstractText;
+
+          li.appendChild(titleRow);
+          li.appendChild(metaRow);
+          li.appendChild(abstractP);
+          listEl.appendChild(li);
+
+          // Fetch existing public view count
+          fetchPaperViews(file.name, viewBadge);
+        });
+      } catch (error) {
+        listEl.innerHTML = `<li class="loading-state">Unable to load repository contents right now. Please refresh.</li>`;
+      }
+    }
+
+    // Initialize on page load
+    incrementPageVisits();
+    loadArchive();
+  </script>
+</body>
+</html>
