@@ -317,7 +317,7 @@
         title: "The Fractal Universe Hypothesis",
         abstract: "An attempt at resolving the seeming opposition between Being (The Paramendiean School) and Becoming (The Heraclitian School)."
       },
-      "The_Physics_of_Illusion_Systemic_Decay_and_Markets.pdf": {
+      "The Physics of Illusion Systemic Decay and Markets.pdf": {
         title: "The_Physics_of_Illusion_Systemic_Decay_and_Markets",
         abstract: "Abstract under construction."
       },
@@ -328,21 +328,7 @@
     };
 
     // =========================================================================
-    // 2. PUBLIC COUNTER HELPERS (CounterAPI)
-    // =========================================================================
-    async function incrementPageVisits() {
-      const el = document.getElementById("total-visits");
-      try {
-        const res = await fetch(`https://api.counterapi.dev/v1/${COUNTER_NAMESPACE}/site-total-visits/up`);
-        const data = await res.json();
-        el.textContent = (data.count ?? 1).toLocaleString();
-      } catch (err) {
-        el.textContent = "Unavailable";
-      }
-    }
-
-    // =========================================================================
-    // 3. LOAD PDFs AUTOMATICALLY FROM GITHUB REPO
+    // 2. LOAD PDFs AUTOMATICALLY FROM GITHUB REPO
     // =========================================================================
     async function loadArchive() {
       const listEl = document.getElementById("paper-list");
@@ -404,7 +390,6 @@
     }
 
     // Initialize on page load
-    incrementPageVisits();
     loadArchive();
   </script>
 </body>
